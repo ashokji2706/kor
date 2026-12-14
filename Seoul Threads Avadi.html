@@ -1,0 +1,370 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Seoul Threads Avadi</title>
+<meta name="claude:search" content="Online storefront for a small clothing shop in Avadi, Chennai selling kids wear and Korean style dresses and shirts for women and men. Browse by category, add items with a size to an order list, and send the order on WhatsApp, or find the shop address and opening hours. Soft pastel look, works on phones.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single-column storefront. Hero with the shop pitch, category tabs over a product grid, then an order list that sends to WhatsApp, then a visit-us band. */
+:root{
+  --bg:#f7f5fa;
+  --surface:#ffffff;
+  --ink:#2a2438;
+  --muted:#6b6479;
+  --line:#e6e1ee;
+  --accent:#d6456f;
+  --accent-ink:#ffffff;
+  --mint:#cdeadf;
+  --lilac:#e4dcf5;
+  --blush:#fbd9e2;
+  --sky:#d5e6f6;
+  --font-display:"Gowun Batang","Noto Serif KR",Georgia,serif;
+  --font-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17141f;--surface:#211d2c;--ink:#f0edf7;--muted:#a59fb5;--line:#352f45;
+  --accent:#ee7a9c;--accent-ink:#1b1220;
+  --mint:#27413a;--lilac:#342d4d;--blush:#4a2a37;--sky:#26384c;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17141f;--surface:#211d2c;--ink:#f0edf7;--muted:#a59fb5;--line:#352f45;
+  --accent:#ee7a9c;--accent-ink:#1b1220;
+  --mint:#27413a;--lilac:#342d4d;--blush:#4a2a37;--sky:#26384c;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1040px;margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px}
+.brand{font-family:var(--font-display);font-size:1.3rem;font-weight:700;text-decoration:none}
+.brand small{display:block;font-family:var(--font-body);font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.links{display:flex;gap:18px;font-size:.95rem;font-weight:500}
+nav.links a{text-decoration:none;color:var(--muted)}
+nav.links a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding-block:28px 40px}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem)}
+.hero p.lead{margin-top:14px;color:var(--muted);max-width:46ch;font-size:1.05rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;
+  border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{filter:brightness(1.06)}
+.hero-art{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hero-art .tile{aspect-ratio:3/4;border-radius:18px;display:grid;place-items:center}
+.hero-art .tile:nth-child(2){margin-top:26px}
+.hero-art svg{width:62%;height:auto}
+
+.strip{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0;border-block:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.strip b{color:var(--ink)}
+
+section{padding-block:44px 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.5rem,4vw,2.1rem)}
+.sec-head p{color:var(--muted);max-width:44ch}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{min-height:42px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .pic{aspect-ratio:4/5;display:grid;place-items:center}
+.card .pic svg{width:48%;height:auto}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .cat{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:1.08rem}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;margin-top:auto}
+select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:42px;padding:0 12px;width:100%;min-width:0}
+textarea{padding:10px 12px;min-height:84px;resize:vertical}
+.row select{flex:1}
+.add{min-height:42px;padding:0 16px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;cursor:pointer}
+
+.order{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.panel h3{font-size:1.2rem;margin-bottom:12px}
+.empty{color:var(--muted)}
+.lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.lines li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lines .name{min-width:0;flex:1}
+.lines .name span{display:block;color:var(--muted);font-size:.86rem}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.total{display:flex;justify-content:space-between;margin-top:14px;font-weight:700;font-variant-numeric:tabular-nums}
+form{display:flex;flex-direction:column;gap:12px}
+label{font-size:.88rem;font-weight:500;display:flex;flex-direction:column;gap:6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex-direction:row;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:500;cursor:pointer;min-height:42px}
+.seg input{width:auto;min-height:0;accent-color:var(--accent)}
+.note{font-size:.84rem;color:var(--muted)}
+
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.visit .panel.big{background:var(--lilac);border-color:transparent}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
+.visit dt{color:var(--muted);font-size:.86rem;padding-top:2px}
+.visit dd{margin:0;font-weight:500}
+.copy{margin-left:8px;font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:2px 8px;cursor:pointer}
+.mapbox{background:var(--mint);border-radius:18px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px}
+.mapbox h3{font-size:1.3rem}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:760px){
+  .hero,.order,.visit{grid-template-columns:1fr}
+  .hero-art{order:-1}
+  nav.links{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" id="brandName">Seoul Threads<small>Avadi, Chennai</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#shop">Shop</a><a href="#order">Place order</a><a href="#visit">Visit us</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Korean style dresses, and clothes for little ones.</h1>
+        <p class="lead">Kids wear, Korean dresses for women and Korean fit shirts and trousers for men. Order here and we reply on WhatsApp, or walk in to our shop in Avadi.</p>
+        <div class="cta">
+          <a class="btn primary" href="#shop">Browse the collection</a>
+          <a class="btn" href="#visit">Visit our shop</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="tile" style="background:var(--blush)"><span data-art="frock"></span></div>
+        <div class="tile" style="background:var(--lilac)"><span data-art="dress"></span></div>
+        <div class="tile" style="background:var(--mint)"><span data-art="shirt"></span></div>
+      </div>
+    </div>
+
+    <div class="strip">
+      <span><b>Kids</b> 1 to 12 years</span>
+      <span><b>Women</b> Korean dresses and sets</span>
+      <span><b>Men</b> Korean fit shirts and trousers</span>
+      <span><b>Order</b> on WhatsApp or in the shop</span>
+    </div>
+
+    <section id="shop">
+      <div class="sec-head">
+        <h2>The collection</h2>
+        <p>Pick a size, add to your order list, then send it to us in one message.</p>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="order">
+      <div class="sec-head">
+        <h2>Place your order</h2>
+        <p>We confirm stock, final price and delivery on WhatsApp before you pay anything.</p>
+      </div>
+      <div class="order">
+        <div class="panel">
+          <h3>Your order list</h3>
+          <div id="cartEmpty" class="empty">Nothing added yet. Choose items above and tap Add.</div>
+          <ul class="lines" id="lines" hidden></ul>
+          <div class="total" id="totalRow" hidden><span>Estimated total</span><span id="total">₹0</span></div>
+        </div>
+        <div class="panel">
+          <h3>Your details</h3>
+          <form id="orderForm">
+            <label for="cname">Your name
+              <input id="cname" autocomplete="name" placeholder="Name" required>
+            </label>
+            <label for="cphone">Phone number
+              <input id="cphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digit mobile number">
+            </label>
+            <div>
+              <div class="note" style="margin-bottom:6px">How do you want to get it?</div>
+              <div class="seg">
+                <label for="pick"><input type="radio" name="how" id="pick" value="Shop pickup" checked>Pick up at shop</label>
+                <label for="deliver"><input type="radio" name="how" id="deliver" value="Home delivery">Home delivery</label>
+              </div>
+            </div>
+            <label for="cnote">Notes (colour, age, address for delivery)
+              <textarea id="cnote" placeholder="Anything we should know"></textarea>
+            </label>
+            <button class="btn primary" type="submit" id="sendBtn">Send order on WhatsApp</button>
+            <p class="note" id="formMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="sec-head"><h2>Visit our shop</h2><p>Try the fit and pick your favourites in person.</p></div>
+      <div class="visit">
+        <div class="panel big">
+          <h3>Seoul Threads</h3>
+          <dl style="margin-top:14px">
+            <dt>Address</dt><dd id="addr"></dd>
+            <dt>Open</dt><dd id="hours"></dd>
+            <dt>Phone</dt><dd><span id="phoneTxt"></span><button class="copy" type="button" id="copyPhone">Copy</button></dd>
+          </dl>
+        </div>
+        <div class="mapbox">
+          <h3>Find us near Avadi</h3>
+          <p>Open the map to get directions from where you are.</p>
+          <div class="cta" style="margin-top:0">
+            <a class="btn primary" id="mapLink" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn" id="waLink" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span id="foot"></span>
+    <span>Kids wear · Korean dresses · Men and women</span>
+  </footer>
+</div>
+
+<script>
+/* ---- Edit these details for the shop ---- */
+var SHOP = {
+  name: "Seoul Threads",
+  whatsapp: "919000000000",            /* country code + number, no + or spaces */
+  phoneDisplay: "+91 90000 00000",
+  address: "Shop address here, near Avadi, Chennai, Tamil Nadu",
+  mapQuery: "Avadi, Chennai",
+  hours: "Every day, 10:30 am to 9:00 pm"
+};
+
+/* Sample items and prices. Replace with the real stock. */
+var KIDS = ["1-2 yrs","3-4 yrs","5-6 yrs","7-8 yrs","9-10 yrs","11-12 yrs"];
+var ADULT = ["S","M","L","XL"];
+var PRODUCTS = [
+  {id:"k1", cat:"Kids", name:"Floral party frock", price:699, art:"frock", tone:"--blush", sizes:KIDS},
+  {id:"k2", cat:"Kids", name:"Boys kurta and pant set", price:849, art:"shirt", tone:"--sky", sizes:KIDS},
+  {id:"k3", cat:"Kids", name:"Cotton hoodie set", price:799, art:"shirt", tone:"--mint", sizes:KIDS},
+  {id:"w1", cat:"Women", name:"Puff sleeve Korean dress", price:1299, art:"dress", tone:"--lilac", sizes:ADULT},
+  {id:"w2", cat:"Women", name:"Pleated midi dress", price:1499, art:"dress", tone:"--blush", sizes:ADULT},
+  {id:"w3", cat:"Women", name:"Knit cardigan and skirt set", price:1699, art:"dress", tone:"--mint", sizes:ADULT},
+  {id:"m1", cat:"Men", name:"Korean oversized shirt", price:999, art:"shirt", tone:"--sky", sizes:ADULT},
+  {id:"m2", cat:"Men", name:"Wide fit trousers", price:1199, art:"pants", tone:"--lilac", sizes:ADULT},
+  {id:"m3", cat:"Men", name:"Mandarin collar shirt", price:949, art:"shirt", tone:"--mint", sizes:ADULT}
+];
+var CATS = ["All","Kids","Women","Men"];
+
+var ART = {
+  frock:'<svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M30 8l-8 14h36L50 8M32 22l-4 14M48 22l4 14M28 36l-14 56h52L52 36z"/></svg>',
+  dress:'<svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M32 6c0 8 16 8 16 0M32 6l-6 20 8 6-12 62h36L46 32l8-6-6-20"/></svg>',
+  shirt:'<svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M30 8L10 22l8 16 10-6v60h24V32l10 6 8-16L50 8c-2 8-18 8-20 0z"/></svg>',
+  pants:'<svg viewBox="0 0 80 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M22 8h36l6 86H46L40 40l-6 54H16z"/></svg>'
+};
+document.querySelectorAll("[data-art]").forEach(function(el){
+  el.innerHTML = ART[el.getAttribute("data-art")];
+  el.style.display="contents";
+});
+document.querySelectorAll(".hero-art .tile").forEach(function(t){t.style.color="var(--ink)"});
+
+function rupee(n){return "₹"+n.toLocaleString("en-IN")}
+var cart = [];      /* {key,id,size,qty} */
+var active = "All";
+
+/* Static details */
+document.getElementById("brandName").firstChild.nodeValue = SHOP.name;
+document.getElementById("addr").textContent = SHOP.address;
+document.getElementById("hours").textContent = SHOP.hours;
+document.getElementById("phoneTxt").textContent = SHOP.phoneDisplay;
+document.getElementById("foot").textContent = SHOP.name + " · Avadi, Chennai";
+document.getElementById("mapLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(SHOP.mapQuery);
+document.getElementById("waLink").href = "https://wa.me/" + SHOP.whatsapp;
+document.getElementById("copyPhone").addEventListener("click", function(){
+  var b = this, t = SHOP.phoneDisplay;
+  var done = function(){ b.textContent = "Copied"; setTimeout(function(){b.textContent="Copy"},1500) };
+  try { navigator.clipboard.writeText(t).then(done, function(){ b.textContent="Select and copy" }); }
+  catch(e){ b.textContent="Select and copy" }
+});
+
+/* Tabs */
+var tabsEl = document.getElementById("tabs");
+CATS.forEach(function(c){
+  var b = document.createElement("button");
+  b.type="button"; b.className="tab"; b.textContent = c==="All" ? "All" : (c==="Kids" ? "Kids wear" : c==="Women" ? "Women's Korean" : "Men's Korean");
+  b.setAttribute("aria-pressed", c===active);
+  b.addEventListener("click", function(){ active=c; renderTabs(); renderGrid(); });
+  b.dataset.cat = c;
+  tabsEl.appendChild(b);
+});
+function renderTabs(){ tabsEl.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.cat===active) }) }
+
+/* Grid */
+function renderGrid(){
+  var g = document.getElementById("grid"); g.innerHTML = "";
+  PRODUCTS.filter(function(p){return active==="All"||p.cat===active}).forEach(function(p){
+    var d = document.createElement("div"); d.className="card";
+    d.innerHTML =
+      '<div class="pic" style="background:var('+p.tone+');color:var(--ink)">'+ART[p.art]+'</div>'+
+      '<div class="body"><span class="cat">'+(p.cat==="Kids"?"Kids wear":p.cat+" · Korean")+'</span>'+
+      '<h3>'+p.name+'</h3><span class="price">'+rupee(p.price)+'</span>'+
+      '<div class="row"><select aria-label="Size for '+p.name+'" id="sz-'+p.id+'">'+
+      p.sizes.map(function(s){return '<option>'+s+'</option>'}).join("")+
+      '</select><button class="add" type="button" data-id="'+p.id+'">Add</button></div></div>';
+    g.appendChild(d);
+  });
+  g.querySelectorAll(".add").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id=b.dataset.id, size=document.getElementById("sz-"+id).value, key=id+"|"+size;
+      var line = cart.find(function(l){return l.key===key});
+      if(line) line.qty++; else cart.push({key:key,id:id,size:size,qty:1});
+      renderCart();
+      b.textContent="Added"; setTimeout(function(){b.textContent="Add"},900);
+    });
+  });
+}
+
+/* Cart */
+function prod(id){return PRODUCTS.find(function(p){return p.id===id})}
+function renderCart(){
+  var ul=document.getElementById("lines"), has=cart.length>0, sum=0;
+  document.getElementById("cartEmpty").hidden=has;
+  ul.hidden=!has; document.getElementById("totalRow").hidden=!has;
+  ul.innerHTML="";
+  cart.forEach(function(l){
+    var p=prod(l.id); sum+=p.price*l.qty;
+    var li=document.createElement("li");
+    li.innerHTML='<div class="name">'+p.name+'<span>Size '+l.size+' · '+rupee(p.price)+'</span></div>'+
+      '<div class="qty"><button type="button" aria-label="Fewer">−</button><span>'+l.qty+'</span><button type="button" aria-label="More">+</button></div>';
+    var bs=li.querySelectorAll("button");
+    bs[0].addEventListener("click",function(){ l.qty--; if(l.qty<=0) cart=cart.filter(function(x){return x!==l}); renderCart() });
+    bs[1].addEventListener("click",function(){ l.qty++; renderCart() });
+    ul.appendChild(li);
+  });
+  document.getElementById("total").textContent=rupee(sum);
+}
+
+/* Send order */
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var msg=document.getElementById("formMsg");
+  if(!cart.length){ msg.textContent="Add at least one item to your order list first."; return }
+  var how=document.querySelector('input[name="how"]:checked').value;
+  var sum=0;
+  var lines=cart.map(function(l,i){ var p=prod(l.id); sum+=p.price*l.qty;
+    return (i+1)+". "+p.name+" | Size "+l.size+" | Qty "+l.qty+" | "+rupee(p.price*l.qty) });
+  var text="Hi "+SHOP.name+", I would like to order:\n"+lines.join("\n")+
+    "\nEstimated total: "+rupee(sum)+
+    "\n"+how+
+    "\nName: "+document.getElementById("cname").value+
+    (document.getElementById("cphone").value?"\nPhone: "+document.getElementById("cphone").value:"")+
+    (document.getElementById("cnote").value?"\nNotes: "+document.getElementById("cnote").value:"");
+  var url="https://wa.me/"+SHOP.whatsapp+"?text="+encodeURIComponent(text);
+  msg.innerHTML='WhatsApp should open with your order. If it does not, <a href="'+url+'" target="_blank" rel="noopener">tap here to send it</a>.';
+  window.open(url,"_blank");
+});
+
+renderGrid(); renderCart();
+</script>
+
+</body></html>
